@@ -1,0 +1,26 @@
+<div id="<%= dom_id task %>" class="w-full">
+  <div class="space-y-2">
+    <!-- Title -->
+    <h2 class="text-xl font-semibold text-gray-800"><%= task.title %></h2>
+
+    <!-- Description -->
+    <% if task.description.present? %>
+      <p class="text-gray-600 text-sm"><%= truncate(task.description, length: 120) %></p>
+    <% end %>
+
+    <!-- Meta Info -->
+    <div class="flex flex-wrap gap-3 text-sm text-gray-500">
+      <% if task.due_date.present? %>
+        <p>📅 <strong>Due:</strong> <%= task.due_date.strftime("%b %d, %Y") %></p>
+      <% end %>
+
+      <% if task.status.present? %>
+        <p>🟢 <strong>Status:</strong> <%= task.status %></p>
+      <% end %>
+
+      <% if task.priority.present? %>
+        <p>⚡ <strong>Priority:</strong> <%= task.priority %></p>
+      <% end %>
+    </div>
+  </div>
+</div>
